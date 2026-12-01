@@ -27,5 +27,7 @@ export function formatMessage(code: ContractReasonCode, params: Record<string, s
  *  `minutes` is the digits-only text the user typed, without leading zeros, so no raw input reaches the page. */
 export function durationTooLongMessage(minutes: string): string {
   const shown = minutes.replace(/^0+(?=\d)/, '');
-  return `Invalid input: ${shown} minutes is longer than the 120-minute maximum. Choose 120 minutes or less.`;
+  // Review S2/P2 (PR #3): do not echo very long digit strings — the message would grow with the input.
+  const what = shown.length <= 4 ? `${shown} minutes` : 'the requested duration';
+  return `Invalid input: ${what} is longer than the 120-minute maximum. Choose 120 minutes or less.`;
 }

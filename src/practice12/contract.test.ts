@@ -58,7 +58,7 @@ describe('T1–T7 from testCases.json', () => {
     });
   }
 
-  it('T1/T2/T3/T4/T6/T7 show the exact contract messages', () => {
+  it('T1–T7 show the exact contract messages', () => {
     const msg = (c: SharedCase) =>
       checkRequest({ ...c, currentTime: shared.currentTime }, BOOKINGS).message;
     const byId = Object.fromEntries(shared.cases.map((c) => [c.id, c]));
