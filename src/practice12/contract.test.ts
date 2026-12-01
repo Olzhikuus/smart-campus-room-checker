@@ -58,7 +58,7 @@ describe('T1–T7 from testCases.json', () => {
     });
   }
 
-  it('T1/T2/T3/T4/T6/T7 show the exact contract messages', () => {
+  it('T1–T7 show the exact contract messages', () => {
     const msg = (c: SharedCase) =>
       checkRequest({ ...c, currentTime: shared.currentTime }, BOOKINGS).message;
     const byId = Object.fromEntries(shared.cases.map((c) => [c.id, c]));
@@ -66,7 +66,8 @@ describe('T1–T7 from testCases.json', () => {
     expect(msg(byId.T2)).toBe('Unavailable: 09:30–10:30 overlaps an existing booking (09:00–10:00).');
     expect(msg(byId.T3)).toBe('Unavailable: Room 204 is blocked for maintenance.');
     expect(msg(byId.T4)).toBe('Invalid input: duration must be a whole number from 1 to 120 minutes.');
-    expect(msg(byId.T5)).toBe('Invalid input: duration must be a whole number from 1 to 120 minutes.');
+    // Issue #1 (Practice #13): T5 = 121 minutes now gets the specific message; status/reason code unchanged.
+    expect(msg(byId.T5)).toBe('Invalid input: 121 minutes is longer than the 120-minute maximum. Choose 120 minutes or less.');
     expect(msg(byId.T6)).toBe('Invalid input: the start time must be later than the current time (08:00).');
     expect(msg(byId.T7)).toBe('Available: Room 204 is free from 10:00 to 11:00.');
   });

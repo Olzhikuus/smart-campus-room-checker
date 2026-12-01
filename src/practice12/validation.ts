@@ -1,7 +1,7 @@
 // Practice #12 — input validation, rules 1–5 of docs/common_contract.md ("Rule order").
 // Pure function: raw form strings in, a parsed request or an INVALID_INPUT result out. No bookings, no clock, no I/O.
 import { minutesToLabel } from '@/types';
-import { formatMessage } from './messages';
+import { durationTooLongMessage, formatMessage } from './messages';
 import type { CheckResult, ContractReasonCode, ParsedRequest, RawRequest } from './types';
 
 export const MAX_DURATION = 120;
@@ -43,7 +43,14 @@ export function validateRequest(raw: RawRequest): ValidationResult {
 
   // 3. duration (AC2, AC6)
   const durationMinutes = parseDuration(raw.durationMinutes);
-  if (durationMinutes === null) return invalid('INVALID_DURATION');
+  if (durationMinutes === null) {
+    // Issue #1: a whole number above the maximum gets a specific message; reason code and status are unchanged.
+    const asked = raw.durationMinutes.trim();
+    if (/^\d+$/.test(asked) && Number(asked) > MAX_DURATION) {
+      return { ok: false, result: { status: 'INVALID_INPUT', available: false, reasonCode: 'INVALID_DURATION', message: durationTooLongMessage(asked) } };
+    }
+    return invalid('INVALID_DURATION');
+  }
 
   // 4. start strictly after the current time (AC1, AC6)
   if (start <= currentTime) return invalid('START_NOT_IN_FUTURE', { now: minutesToLabel(currentTime) });
