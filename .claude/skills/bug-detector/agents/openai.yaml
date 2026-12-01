@@ -1,0 +1,6 @@
+interface:
+  display_name: "Bug Detector"
+  short_description: "Diagnose bugs from acceptance criteria and failing tests"
+  default_prompt: "Use $bug-detector to diagnose the failed room-booking test."
+policy:
+  allow_implicit_invocation: true

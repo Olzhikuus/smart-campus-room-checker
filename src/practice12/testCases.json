@@ -1,0 +1,17 @@
+{
+  "currentTime": "08:00",
+  "bookings": [
+    { "id": "B1", "start": "09:00", "end": "10:00", "label": "Fictional lecture A" },
+    { "id": "B2", "start": "13:00", "end": "14:30", "label": "Fictional workshop B" }
+  ],
+  "cases": [
+    { "id": "T1", "title": "valid free interval", "startTime": "10:30", "durationMinutes": "60", "roomBlocked": false, "expect": { "status": "AVAILABLE", "reasonCode": "OK" } },
+    { "id": "T2", "title": "overlap with an existing booking", "startTime": "09:30", "durationMinutes": "60", "roomBlocked": false, "expect": { "status": "UNAVAILABLE", "reasonCode": "OVERLAP" } },
+    { "id": "T3", "title": "blocked room", "startTime": "10:30", "durationMinutes": "60", "roomBlocked": true, "expect": { "status": "UNAVAILABLE", "reasonCode": "ROOM_BLOCKED" } },
+    { "id": "T4", "title": "duration = 0", "startTime": "10:30", "durationMinutes": "0", "roomBlocked": false, "expect": { "status": "INVALID_INPUT", "reasonCode": "INVALID_DURATION" } },
+    { "id": "T5", "title": "duration = 121 minutes", "startTime": "10:30", "durationMinutes": "121", "roomBlocked": false, "expect": { "status": "INVALID_INPUT", "reasonCode": "INVALID_DURATION" } },
+    { "id": "T6", "title": "past start time", "startTime": "07:30", "durationMinutes": "30", "roomBlocked": false, "expect": { "status": "INVALID_INPUT", "reasonCode": "START_NOT_IN_FUTURE" } },
+    { "id": "T7", "title": "adjacent non-overlapping interval", "startTime": "10:00", "durationMinutes": "60", "roomBlocked": false, "expect": { "status": "AVAILABLE", "reasonCode": "OK" } }
+  ],
+  "T8": "booking data unchanged after T1-T7 (same 2 rows, same times)"
+}
