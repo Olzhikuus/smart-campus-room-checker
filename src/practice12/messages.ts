@@ -22,3 +22,10 @@ export function formatMessage(code: ContractReasonCode, params: Record<string, s
     return value;
   });
 }
+
+/** Issue #1: specific text for a whole-number duration above 120 minutes (reason code stays INVALID_DURATION).
+ *  `minutes` is the digits-only text the user typed, without leading zeros, so no raw input reaches the page. */
+export function durationTooLongMessage(minutes: string): string {
+  const shown = minutes.replace(/^0+(?=\d)/, '');
+  return `Invalid input: ${shown} minutes is longer than the 120-minute maximum. Choose 120 minutes or less.`;
+}
